@@ -2,6 +2,56 @@
 
 FIFA 월드컵 경기 기록으로 대한민국과 주요 대표팀의 성적을 비교하고, 기사 속 수치를 원본 데이터까지 추적하는 데이터 저널리즘 프로젝트다.
 
+**English** — A reproducible sports data journalism project comparing South Korea with leading national teams across six men's FIFA World Cups (2002–2022). Developed as a learning project during MBC AI Data Journalism studies, it combines Python analysis, statistical visualization, evidence-based article verification and a local Streamlit editorial review desk. The goal is traceability from a claim to its supporting CSV evidence, not prediction or causal explanation of World Cup success.
+
+**프로젝트 한눈에 보기 / Portfolio overview**
+
+| 구분 / Scope | 내용 / Details |
+|---|---|
+| 분석 대상 / Dataset | 6개 대회 · 384경기 · 192개 팀·대회 기록 · 62개 대표팀 |
+| 국가 비교 / Comparison | 누적 승수 상위 10개 팀 + 대한민국 |
+| 산출물 / Deliverables | 한글 그래프 8개 · 기사 원본 2개 및 수정본 2개 · 팩트체크 보고서 |
+| 기술 / Stack | Python 3.12 · pandas · NumPy · Matplotlib · Jupyter · Streamlit |
+| 근거 검색 / Retrieval | CSV 기반 구조화 검색 및 추출형 답변 (외부 LLM/벡터 DB 없음) |
+| 실행 형태 / Runtime | 로컬 검토 앱 · 공개 배포 URL 없음 |
+
+- [프로젝트 설계 / Architecture, logical ERD, workflow and wireframe](docs/PORTFOLIO_GUIDE.md)
+- [데이터 출처 / Data provenance](data/README.md)
+- [RAG 구현 및 한계 / Retrieval implementation and limitations](docs/RAG_IMPLEMENTATION.md)
+- [기사 검증 / Editorial verification](reports/article_revision_2026-11-11/factcheck_report.md)
+- [검증 기록 / Reproducibility check (2026-12-20)](docs/PORTFOLIO_GUIDE.md#2026-12-20-검증--verification)
+
+```mermaid
+flowchart LR
+    A["World Cup CSVs"] --> B["Python validation & aggregation"]
+    C["Independent score excerpt"] --> B
+    B --> D["Summary CSVs"]
+    B --> E["8 charts"]
+    D --> F["Evidence retrieval"]
+    D --> G["Article fact-check"]
+    F --> G
+    H["Original & revised articles"] --> G
+    G --> I["Local editorial review"]
+    E --> I
+    H --> I
+```
+
+## macOS 및 Linux에서 실행 / Quick start
+
+Python 3.12를 설치하고 저장소 루트에서 실행한다. 최초 패키지 설치는 인터넷 연결이 필요하며, 검토 앱과 근거 검색에는 API 키가 필요 없다. Windows 사용자는 아래 기존 PowerShell 안내를 참고한다.
+
+```bash
+python3.12 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements-streamlit.txt
+python -m streamlit run worldcup_review_app.py --server.address 127.0.0.1
+```
+
+브라우저에서 [http://127.0.0.1:8501](http://127.0.0.1:8501)을 연다. 종료하려면 터미널에서 Ctrl+C를 누른다. 통계 재계산과 그래프 생성은 아래 재현 절차를 참고한다. 앱은 로컬 검토용이며 외부 네트워크에 공개하지 않는다.
+
+**검증 업데이트 (2026-12-20):** Python 3.12.10/macOS에서 단위 테스트 9/9, 기록된 CSV 무결성 5/5, 기사 파일 해시 4/4, 메모리 내 수치 재계산 및 두 기사에 대한 Streamlit AppTest를 통과했다. 검증은 저장된 데이터와 코드의 재현성 확인이며 독립적인 최신 외부 데이터 재조사나 브라우저 시각 검수는 아니다. [범위와 한계](docs/PORTFOLIO_GUIDE.md#2026-12-20-검증--verification)
+
+
 2002·2006·2010·2014·2018·2022년 FIFA 남자 월드컵 본선 384경기를 분석했다. 출전한 62개 대표팀에서 누적 승리 수 상위 10개국을 선정하고 대한민국을 별도로 추가했다. 대한민국은 24경기 7승 6무 11패, 28득점 35실점으로 경기당 1.17득점·1.46실점, 승률 29.2%였다.
 
 | 선정 순서 | 국가 | 경기 | 승 | 득점/경기 | 실점/경기 | 승률 |
