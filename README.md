@@ -1,8 +1,15 @@
 # WHY NOT KOREA? 월드컵 데이터 분석
 
-FIFA 월드컵 경기 기록으로 대한민국과 주요 대표팀의 성적을 비교하고, 기사 속 수치를 원본 데이터까지 추적하는 데이터 저널리즘 프로젝트다.
+**2002년 월드컵에서 한국은 스페인을 꺾고 4강에 올랐다. 그런데 왜 이 경기의 기록은 무승부일까?**
 
-**English** — A reproducible sports data journalism project comparing South Korea with leading national teams across six men's FIFA World Cups (2002–2022). Developed as a learning project during MBC AI Data Journalism studies, it combines Python analysis, statistical visualization, evidence-based article verification and a local Streamlit editorial review desk. The goal is traceability from a claim to its supporting CSV evidence, not prediction or causal explanation of World Cup success.
+연장전까지 두 팀의 점수는 0대 0이었다. 한국은 승부차기에서 이겼다. 이 분석에서는 정규시간과 연장전을 포함한 종료 점수로 승패를 정하고, 승부차기 승리는 따로 기록했다. 이 기준으로 2002~2022년 남자 월드컵 여섯 대회를 집계한 결과, 한국은 24경기에서 7승 6무 11패를 기록했다.
+
+**기록에서 기사까지**  
+Python과 Hugging Face를 배우며 시작한 프로젝트다. Jupyter Notebook에서 Python으로 [경기 기록 384건](data/matches.csv)을 분석하고 기사 초안의 숫자를 원본과 대조했다. 이때 데이터베이스의 가치를 처음 체감했다. 경기별로 정리한 기록 덕분에 기사에 쓴 숫자가 어떤 경기에서 나왔는지 다시 확인할 수 있었다.
+
+아르헨티나의 승수가 한 예다. 초안에는 20승으로 적었지만, 종료 점수로 집계하면 18승이고 승부차기 승리 3건을 더하면 21승이다. 어느 기준으로도 20승을 확인할 수 없어 [수정 기사 팩트체크 보고서](reports/article_revision_2026-11-11/factcheck_report.md)에 집계 기준과 18승의 근거를 남겼다.
+
+**English** — South Korea advanced past Spain on penalties in 2002. Why does the match count as a draw here? The score was 0–0 after extra time. I counted shootout wins separately and used Python in Jupyter Notebook to check 384 matches across six men's World Cups. That distinction helped me correct Argentina's win total in the draft from 20 to 18 and trace each figure back to the match records.
 
 **프로젝트 한눈에 보기 / Portfolio overview**
 
